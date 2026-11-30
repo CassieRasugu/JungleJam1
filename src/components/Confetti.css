@@ -1,0 +1,50 @@
+/* Shared falling confetti (used by Emoji Game + Matching Game) */
+
+.emoji-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.emoji-confetti__piece {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall 1.6s ease-out forwards;
+}
+
+.emoji-confetti__piece--0 { left: 8%; background: #f5d76e; animation-delay: 0s; }
+.emoji-confetti__piece--1 { left: 22%; background: #f5b5c8; animation-delay: 0.08s; border-radius: 50%; }
+.emoji-confetti__piece--2 { left: 38%; background: #7eb8e8; animation-delay: 0.15s; }
+.emoji-confetti__piece--3 { left: 54%; background: #7bc48a; animation-delay: 0.05s; border-radius: 50%; }
+.emoji-confetti__piece--4 { left: 70%; background: #f5a26b; animation-delay: 0.2s; }
+.emoji-confetti__piece--5 { left: 86%; background: #c9a0dc; animation-delay: 0.12s; border-radius: 50%; }
+
+.emoji-confetti__piece:nth-child(n + 7) { top: -20px; }
+.emoji-confetti__piece:nth-child(7) { left: 14%; }
+.emoji-confetti__piece:nth-child(8) { left: 30%; }
+.emoji-confetti__piece:nth-child(9) { left: 46%; }
+.emoji-confetti__piece:nth-child(10) { left: 62%; }
+.emoji-confetti__piece:nth-child(11) { left: 78%; }
+.emoji-confetti__piece:nth-child(12) { left: 92%; }
+.emoji-confetti__piece:nth-child(13) { left: 5%; }
+.emoji-confetti__piece:nth-child(14) { left: 45%; }
+.emoji-confetti__piece:nth-child(15) { left: 65%; }
+.emoji-confetti__piece:nth-child(16) { left: 25%; }
+.emoji-confetti__piece:nth-child(17) { left: 82%; }
+.emoji-confetti__piece:nth-child(18) { left: 50%; }
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(70vh) rotate(360deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emoji-confetti__piece {
+    animation: none;
+  }
+}

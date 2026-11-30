@@ -1,0 +1,477 @@
+/* ============================================
+   Interactive Jungle Homepage — Figma-aligned
+   ============================================ */
+
+.home {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--cream);
+  padding: 1.1rem 1rem 1.5rem;
+  overflow: hidden;
+}
+
+/* Side framing leaves */
+.home__leaf {
+  position: absolute;
+  top: 8%;
+  width: 160px;
+  height: 340px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(90, 158, 111, 0.28) 0%,
+    rgba(90, 158, 111, 0.1) 45%,
+    transparent 72%
+  );
+  border-radius: 55% 45% 50% 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home__leaf--left {
+  left: -55px;
+  transform: rotate(-22deg);
+}
+
+.home__leaf--right {
+  right: -55px;
+  transform: rotate(22deg) scaleX(-1);
+}
+
+/* ---- Header ---- */
+.home__header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 0.35rem;
+}
+
+.home__greeting {
+  margin-top: 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--green-medium);
+}
+
+.home__title {
+  margin-top: 0.4rem;
+  font-size: clamp(2.15rem, 6.5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--green-dark);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+/* ---- Branch + vines area ---- */
+.home__jungle {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0.4rem 0 0.75rem;
+  min-height: 0;
+}
+
+.home__branch-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Large foliage around the branch */
+.home__foliage {
+  position: absolute;
+  top: -38px;
+  left: 2%;
+  right: 2%;
+  height: 70px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.branch-leaf {
+  position: absolute;
+  bottom: 8px;
+  background: linear-gradient(145deg, #8fd49a 0%, #5aab6c 55%, #4a9a5c 100%);
+  border-radius: 80% 20% 70% 30%;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.35),
+    0 2px 4px rgba(45, 106, 79, 0.15);
+  transform-origin: bottom center;
+}
+
+.branch-leaf--lg {
+  width: 34px;
+  height: 52px;
+}
+
+.branch-leaf--md {
+  width: 26px;
+  height: 40px;
+}
+
+.branch-leaf--sm {
+  width: 18px;
+  height: 28px;
+}
+
+.branch-leaf--1 { left: 4%; transform: rotate(-28deg); }
+.branch-leaf--2 { left: 14%; transform: rotate(12deg); background: linear-gradient(145deg, #a8e0b0, #6bb57a); }
+.branch-leaf--3 { left: 26%; transform: rotate(-18deg); }
+.branch-leaf--4 { left: 38%; transform: rotate(22deg); }
+.branch-leaf--5 { left: 50%; transform: rotate(-12deg); background: linear-gradient(145deg, #a8e0b0, #6bb57a); }
+.branch-leaf--6 { left: 62%; transform: rotate(16deg); }
+.branch-leaf--7 { left: 74%; transform: rotate(-24deg); }
+.branch-leaf--8 { left: 86%; transform: rotate(10deg); background: linear-gradient(145deg, #a8e0b0, #6bb57a); }
+
+.branch-flower {
+  position: absolute;
+  bottom: 28px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.branch-flower--pink {
+  background: #f5b5c8;
+  box-shadow:
+    5px 0 0 #f5b5c8,
+    -5px 0 0 #f5b5c8,
+    0 5px 0 #f5b5c8,
+    0 -5px 0 #f5b5c8,
+    0 0 0 3px #fff;
+}
+
+.branch-flower--white {
+  background: #fff;
+  box-shadow:
+    5px 0 0 #fff,
+    -5px 0 0 #fff,
+    0 5px 0 #fff,
+    0 -5px 0 #fff;
+}
+
+.branch-flower--pink::after,
+.branch-flower--white::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: #f5d76e;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.branch-flower--1 { left: 10%; }
+.branch-flower--2 { left: 32%; bottom: 34px; }
+.branch-flower--3 { left: 48%; }
+.branch-flower--4 { left: 68%; bottom: 36px; }
+.branch-flower--5 { left: 82%; }
+
+/* Thick organic branch */
+.home__branch {
+  position: relative;
+  width: 98%;
+  height: 36px;
+  background: linear-gradient(180deg, #b8893a 0%, #8b6914 38%, #6b4f1d 100%);
+  border-radius: 40px 36px 42px 38px / 28px 24px 30px 26px;
+  box-shadow:
+    0 6px 12px rgba(107, 79, 29, 0.28),
+    inset 0 -4px 6px rgba(0, 0, 0, 0.12);
+  z-index: 1;
+  transform: rotate(-0.6deg);
+}
+
+.home__branch-highlight {
+  position: absolute;
+  top: 5px;
+  left: 6%;
+  right: 8%;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 230, 170, 0.45) 30%,
+    rgba(255, 230, 170, 0.25) 60%,
+    transparent 100%
+  );
+  border-radius: 999px;
+}
+
+/* Row of hanging vines */
+.home__vines {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  width: 96%;
+  margin-top: -4px;
+  padding: 0 0.5rem;
+  min-height: 250px;
+}
+
+/* Small floating butterflies */
+.home__butterfly {
+  position: absolute;
+  pointer-events: none;
+  animation: flutter 4.5s ease-in-out infinite;
+  z-index: 3;
+}
+
+.home__butterfly--pink {
+  top: 28%;
+  left: 7%;
+  color: #f5b5c8;
+  animation-delay: 0s;
+}
+
+.home__butterfly--yellow {
+  top: 42%;
+  right: 8%;
+  color: #f5d76e;
+  animation-delay: 1.6s;
+}
+
+@keyframes flutter {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate(10px, -14px) rotate(8deg);
+  }
+}
+
+/* When jungle is entered — foliage feels a bit more alive */
+.home--alive .branch-leaf {
+  animation: leafWiggle 2.8s ease-in-out infinite;
+}
+
+.home--alive .branch-leaf--2,
+.home--alive .branch-leaf--5,
+.home--alive .branch-leaf--8 {
+  animation-delay: 0.6s;
+}
+
+@keyframes leafWiggle {
+  0%,
+  100% {
+    transform: rotate(var(--leaf-rot, -12deg)) scale(1);
+  }
+  50% {
+    transform: rotate(calc(var(--leaf-rot, -12deg) + 4deg)) scale(1.03);
+  }
+}
+
+.branch-leaf--1 { --leaf-rot: -28deg; }
+.branch-leaf--2 { --leaf-rot: 12deg; }
+.branch-leaf--3 { --leaf-rot: -18deg; }
+.branch-leaf--4 { --leaf-rot: 22deg; }
+.branch-leaf--5 { --leaf-rot: -12deg; }
+.branch-leaf--6 { --leaf-rot: 16deg; }
+.branch-leaf--7 { --leaf-rot: -24deg; }
+.branch-leaf--8 { --leaf-rot: 10deg; }
+
+/* ---- Centered CTA ---- */
+.home__footer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: auto;
+  padding-bottom: 0.25rem;
+}
+
+.home__cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.home__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(100%, 320px);
+  padding: 1rem 2.75rem;
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fffef5;
+  background: var(--green-dark);
+  border-radius: 999px;
+  border: 3px solid #fff;
+  box-shadow: 0 5px 0 #143d22;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    min-width 0.25s ease,
+    padding 0.25s ease;
+  animation: ctaPop 0.4s ease both;
+}
+
+.home__cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 #143d22;
+}
+
+.home__cta:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #143d22;
+}
+
+.home__cta--go {
+  min-width: 140px;
+  padding: 1rem 2.5rem;
+  letter-spacing: 0.08em;
+}
+
+@keyframes ctaPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.home__sound {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--green-mint);
+  border: 3px solid #fff;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 0 #7ab88a;
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.home__sound:hover {
+  transform: scale(1.08);
+}
+
+.home__hint {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--green-medium);
+  text-align: center;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 800px) {
+  .home__jungle {
+    max-width: 100%;
+  }
+
+  .home__branch {
+    height: 28px;
+  }
+
+  .branch-leaf--lg {
+    width: 26px;
+    height: 40px;
+  }
+
+  .branch-leaf--md {
+    width: 20px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 700px) {
+  .home__vines .vine:nth-child(2),
+  .home__vines .vine:nth-child(10) {
+    display: none;
+  }
+
+  .home__leaf {
+    width: 100px;
+    height: 220px;
+  }
+
+  .home__branch {
+    height: 24px;
+  }
+
+  .home__foliage {
+    top: -28px;
+    height: 52px;
+  }
+
+  .branch-leaf--sm {
+    display: none;
+  }
+
+  .vine {
+    width: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home {
+    padding: 0.85rem 0.55rem 1.15rem;
+  }
+
+  .home__title {
+    font-size: clamp(1.75rem, 8vw, 2.2rem);
+  }
+
+  .home__vines .vine:nth-child(4),
+  .home__vines .vine:nth-child(8) {
+    display: none;
+  }
+
+  .home__cta {
+    min-width: 0;
+    width: auto;
+    flex: 1;
+    padding: 0.85rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  .home__cta--go {
+    flex: 0 1 auto;
+    min-width: 110px;
+  }
+
+  .home__sound {
+    width: 44px;
+    height: 44px;
+  }
+
+  .branch-flower--2,
+  .branch-flower--4 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home--alive .branch-leaf,
+  .home__butterfly,
+  .home__cta {
+    animation: none;
+  }
+}

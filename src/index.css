@@ -1,0 +1,134 @@
+/* ============================================
+   Jungle Jam – Global Styles
+   Shared colors, fonts, and resets for every page
+   ============================================ */
+
+:root {
+  /* Colors from the Figma designs */
+  --cream: #fdf8e1;
+  --cream-soft: #faf6dc;
+  --green-dark: #1e5631;
+  --green-forest: #2d6a4f;
+  --green-medium: #3d7a4a;
+  --green-leaf: #5a9e6f;
+  --green-mint: #a8d5b5;
+  --green-pale: #d4e8d0;
+  --brown-branch: #8b6914;
+  --brown-dark: #6b4f1d;
+  --pink-soft: #f5b5c8;
+  --pink-flower: #e891a8;
+  --yellow-star: #f5d76e;
+  --white: #ffffff;
+  --shadow-soft: rgba(45, 106, 79, 0.15);
+
+  /* Typography */
+  --font-main: "Fredoka", "Nunito", "Quicksand", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--cream);
+  color: var(--green-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-main);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Shared logo styles used on multiple pages */
+.jj-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.jj-logo__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--green-dark);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 0.55rem;
+  letter-spacing: 0.02em;
+}
+
+.jj-logo__text {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--green-dark);
+}
+
+/* Shared primary pill button */
+.jj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 2rem;
+  background: var(--green-dark);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1.05rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #143d22;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.jj-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #143d22;
+}
+
+.jj-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #143d22;
+}
+
+/* Soft page fade-in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeIn 0.45s ease both;
+}

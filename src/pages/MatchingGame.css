@@ -1,0 +1,558 @@
+/* ============================================
+   Jungle Jam — Picture Matching Game
+   ============================================ */
+
+.matching-game {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.85rem 1rem 1.5rem;
+  overflow: hidden;
+  background: #9fd4f0;
+}
+
+/* ---- Landscape layers ---- */
+.matching-game__sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #a8daf5 0%, #c5ebf8 45%, #e8f7c8 100%);
+  z-index: 0;
+}
+
+.matching-game__clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 999px;
+  opacity: 0.9;
+  box-shadow: 18px 0 0 6px #fff, 36px 4px 0 0 #fff, -14px 4px 0 2px #fff;
+}
+
+.cloud--1 { top: 8%; left: 8%; width: 46px; height: 18px; }
+.cloud--2 { top: 14%; right: 18%; width: 38px; height: 14px; }
+.cloud--3 { top: 6%; left: 48%; width: 52px; height: 16px; opacity: 0.75; }
+
+.matching-game__mountains {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 38%;
+  height: 28%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mountain {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-color: transparent transparent #7eb8d8 transparent;
+}
+
+.mountain--1 {
+  left: 8%;
+  border-width: 0 70px 110px 70px;
+  border-bottom-color: #6aa8c8;
+}
+
+.mountain--1::after {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: -110px;
+  border-style: solid;
+  border-width: 0 28px 36px 28px;
+  border-color: transparent transparent #fff transparent;
+}
+
+.mountain--2 {
+  left: 38%;
+  border-width: 0 90px 140px 90px;
+  border-bottom-color: #5a9ab8;
+}
+
+.mountain--2::after {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: -140px;
+  border-style: solid;
+  border-width: 0 34px 42px 34px;
+  border-color: transparent transparent #fff transparent;
+}
+
+.mountain--3 {
+  right: 10%;
+  border-width: 0 75px 120px 75px;
+  border-bottom-color: #6aa8c8;
+}
+
+.mountain--3::after {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: -120px;
+  border-style: solid;
+  border-width: 0 26px 32px 26px;
+  border-color: transparent transparent #fff transparent;
+}
+
+.matching-game__hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hill {
+  position: absolute;
+  border-radius: 50% 50% 0 0;
+}
+
+.hill--back {
+  left: -10%;
+  bottom: 12%;
+  width: 70%;
+  height: 70%;
+  background: #7bc96a;
+}
+
+.hill--mid {
+  right: -15%;
+  bottom: 8%;
+  width: 75%;
+  height: 75%;
+  background: #6bb85a;
+}
+
+.hill--front {
+  left: -5%;
+  bottom: 0;
+  width: 110%;
+  height: 55%;
+  background: #5aaa48;
+}
+
+.matching-game__path {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 28%;
+  height: 32%;
+  transform: translateX(-50%);
+  background: #d4b878;
+  border-radius: 40% 40% 0 0;
+  z-index: 0;
+  pointer-events: none;
+  box-shadow: inset 12px 0 0 rgba(0, 0, 0, 0.04), inset -12px 0 0 rgba(0, 0, 0, 0.04);
+}
+
+.matching-game__trees {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.tree {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: #3d8f3a;
+  border-radius: 50%;
+  box-shadow: 0 18px 0 -2px #2f7a2c, 0 32px 0 -6px #8b6914;
+}
+
+.tree--1 { left: 6%; bottom: 22%; }
+.tree--2 { left: 16%; bottom: 28%; transform: scale(0.85); }
+.tree--3 { right: 8%; bottom: 24%; }
+.tree--4 { right: 18%; bottom: 30%; transform: scale(0.9); }
+
+/* ---- Top UI ---- */
+.matching-game__top {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.matching-game__home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--green-dark);
+  color: #fff;
+  box-shadow: 0 3px 0 #143d22;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.matching-game__home:hover {
+  transform: translateY(-2px);
+}
+
+.matching-game__logo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.4rem;
+  background: var(--green-dark);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #143d22;
+}
+
+.matching-game__logo-jj {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 0.4rem;
+  font-size: 0.65rem;
+}
+
+/* Wooden timer plank (from Figma) */
+.matching-game__timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  background: linear-gradient(180deg, #c9a06a 0%, #a87840 55%, #8b6230 100%);
+  border: 3px solid #6b4a22;
+  border-radius: 0.85rem;
+  box-shadow: 0 4px 0 #5a3c18, inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #2c1810;
+  flex-shrink: 0;
+}
+
+.matching-game__timer-icon {
+  display: inline-flex;
+  color: #2c1810;
+}
+
+.matching-game__timer-text {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  min-width: 3.2rem;
+  text-align: center;
+}
+
+.matching-game__status {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0.75rem;
+}
+
+.matching-game__badge {
+  display: inline-flex;
+  padding: 0.35rem 0.9rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #b8d9c8;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--green-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- Card grid ---- */
+.matching-game__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ---- Wooden memory card ---- */
+.memory-card {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 800px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.memory-card:disabled {
+  cursor: default;
+}
+
+.memory-card__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+
+.memory-card--flipped .memory-card__inner,
+.memory-card--matched .memory-card__inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.85rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* Wooden frame look */
+  background: linear-gradient(145deg, #d4a574 0%, #b8894e 40%, #9a6e3a 100%);
+  border: 4px solid #7a5528;
+  box-shadow:
+    0 4px 0 #5c3e1a,
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+  padding: 8%;
+}
+
+.memory-card__face--back {
+  /* inner cream panel */
+}
+
+.memory-card__face--back::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  background: #f3efe6;
+  border-radius: 0.45rem;
+  box-shadow: inset 0 0 0 2px rgba(122, 85, 40, 0.15);
+}
+
+.memory-card__face--front {
+  transform: rotateY(180deg);
+}
+
+.memory-card__face--front::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  background: #fffef8;
+  border-radius: 0.45rem;
+  box-shadow: inset 0 0 0 2px rgba(122, 85, 40, 0.12);
+}
+
+.memory-card__star {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1.6rem, 7vw, 2.4rem);
+  color: #f0c419;
+  text-shadow: 0 2px 0 #d4a010, 0 0 8px rgba(240, 196, 25, 0.35);
+  line-height: 1;
+}
+
+.memory-card__art {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  height: 78%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Selected / active reddish glow (from Figma) */
+.memory-card--selected .memory-card__face {
+  border-color: #c45c3a;
+  box-shadow:
+    0 4px 0 #8a3a22,
+    0 0 0 3px rgba(196, 92, 58, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Matched cards stay softly highlighted in green */
+.memory-card--matched .memory-card__face {
+  border-color: #4a9e4a;
+  box-shadow:
+    0 4px 0 #2f6e2f,
+    0 0 0 3px rgba(74, 158, 74, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.memory-card:not(:disabled):hover .memory-card__face {
+  filter: brightness(1.05);
+}
+
+.memory-card:not(:disabled):active .memory-card__inner {
+  transform: scale(0.97);
+}
+
+.memory-card--flipped:not(:disabled):active .memory-card__inner,
+.memory-card--matched:active .memory-card__inner {
+  transform: rotateY(180deg) scale(0.97);
+}
+
+/* ---- Footer / completion ---- */
+.matching-game__footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 1rem;
+  min-height: 3.5rem;
+  text-align: center;
+  width: 100%;
+  max-width: 480px;
+}
+
+.matching-game__hint {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--green-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.matching-game__complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.15rem;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 1.25rem;
+  border: 3px solid #c8e4d4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.matching-game__cheer {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--green-dark);
+}
+
+.matching-game__complete-time {
+  font-weight: 600;
+  color: var(--green-medium);
+}
+
+.matching-game__complete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+  width: 100%;
+}
+
+.matching-game__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.35rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  color: #fff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.matching-game__btn--primary {
+  background: var(--green-dark);
+  box-shadow: 0 4px 0 #143d22;
+}
+
+.matching-game__btn--secondary {
+  background: var(--green-medium);
+  box-shadow: 0 4px 0 #2a5a35;
+}
+
+.matching-game__btn:hover {
+  transform: translateY(-2px);
+}
+
+.matching-game__btn:active {
+  transform: translateY(2px);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 520px) {
+  .matching-game {
+    padding: 0.65rem 0.65rem 1.25rem;
+  }
+
+  .matching-game__grid {
+    gap: 0.5rem;
+    max-width: 100%;
+  }
+
+  .memory-card__face {
+    border-width: 3px;
+    border-radius: 0.7rem;
+  }
+
+  .matching-game__logo-pill span:last-child {
+    font-size: 0.75rem;
+  }
+
+  .matching-game__timer {
+    padding: 0.35rem 0.65rem;
+  }
+
+  .matching-game__timer-text {
+    font-size: 0.9rem;
+  }
+
+  .mountain--1,
+  .mountain--2,
+  .mountain--3 {
+    transform: scale(0.75);
+    transform-origin: bottom center;
+  }
+}
+
+@media (max-width: 360px) {
+  .matching-game__grid {
+    gap: 0.4rem;
+  }
+
+  .matching-game__logo-pill span:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-card__inner {
+    transition: none;
+  }
+}
