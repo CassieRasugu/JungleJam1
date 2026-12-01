@@ -1,0 +1,61 @@
+/* Extra menu styles: cards built from pictures (the 3 new games) and the star total.
+   The first four cards still use Cassie's Figma images and her NavigationPage.css. */
+
+.nav-page__grid .jj-navcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  aspect-ratio: 1.25 / 1;
+  padding: 14px 18px 20px;
+  border: 6px solid #fff;
+  border-radius: 40px;
+  background: linear-gradient(145deg, var(--c1, #e3f1e6), var(--c2, #cfe6d6));
+  box-shadow: 0 10px 0 #b9d7c2, 0 16px 26px rgba(30, 86, 49, 0.12);
+  text-decoration: none;
+}
+
+.jj-navcard__art {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.jj-navcard__label {
+  padding: 10px 30px;
+  border-radius: 999px;
+  background: #2e7d52;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* With seven cards, the last one (Parent Zone) sits alone in the middle. */
+.nav-page__grid .nav-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 12px);
+}
+
+.jj-stars-pill {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  padding: 10px 16px;
+  border: 3px solid #f6c744;
+  border-radius: 999px;
+  background: #fff;
+  color: #1e5631;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 600px) {
+  .nav-page__grid .nav-card:last-child:nth-child(odd) {
+    width: 100%;
+  }
+}

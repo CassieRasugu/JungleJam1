@@ -1,39 +1,33 @@
 import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
+import { ParrotSaysArt, SnakeArt, TicTacToeArt } from "../components/NewGameCardArt";
+import { useStars } from "../utils/jj";
 import matchingGameCard from "../assets/images/nav-cards/matching-game.png";
 import emojiGameCard from "../assets/images/nav-cards/emoji-game.png";
 import toyShopCard from "../assets/images/nav-cards/toy-shop.png";
 import parentZoneCard from "../assets/images/nav-cards/parent-zone.png";
 import "./NavigationPage.css";
+import "./NavCardsExtra.css";
 
 /**
  * Jungle Jam Navigation / Menu page.
- * Uses the original Figma card images as clickable links.
+ * Cards with an `image` use the original Figma card pictures.
+ * Cards with an `Art` are built in code (same look, plus the title in a pill).
+ * Games come first, then the Toy Shop, and the Parent Zone sits last on its own.
  */
 const menuItems = [
-  {
-    title: "Matching Game",
-    path: "/matching-game",
-    image: matchingGameCard,
-  },
-  {
-    title: "Emoji Game",
-    path: "/emoji-game",
-    image: emojiGameCard,
-  },
-  {
-    title: "Toy Shop",
-    path: "/toy-shop",
-    image: toyShopCard,
-  },
-  {
-    title: "Parent Zone",
-    path: "/parent-zone",
-    image: parentZoneCard,
-  },
+  { title: "Matching Game", path: "/matching-game", image: matchingGameCard },
+  { title: "Emoji Game", path: "/emoji-game", image: emojiGameCard },
+  { title: "Jungle Snake", path: "/jungle-snake", Art: SnakeArt, tint: ["#e3f1e6", "#cfe6d6"] },
+  { title: "Tic-Tac-Toe", path: "/tic-tac-toe", Art: TicTacToeArt, tint: ["#fdf3d6", "#f3e6b8"] },
+  { title: "Parrot Says", path: "/parrot-says", Art: ParrotSaysArt, tint: ["#e1f0fa", "#cde5f4"] },
+  { title: "Toy Shop", path: "/toy-shop", image: toyShopCard },
+  { title: "Parent Zone", path: "/parent-zone", image: parentZoneCard },
 ];
 
 function NavigationPage() {
+  const stars = useStars();
+
   return (
     <div className="nav-page page-enter">
       {/* Corner leaves */}
@@ -48,6 +42,11 @@ function NavigationPage() {
       <span className="nav-page__star nav-page__star--3" aria-hidden="true">✦</span>
       <span className="nav-page__star nav-page__star--4" aria-hidden="true">✦</span>
 
+      {/* Stars collected from the games */}
+      <div className="jj-stars-pill" aria-label={`${stars} stars collected`}>
+        ⭐ {stars}
+      </div>
+
       {/* Header */}
       <header className="nav-page__header">
         <Logo shape="rounded" />
@@ -56,16 +55,26 @@ function NavigationPage() {
         <div className="nav-page__wave" aria-hidden="true" />
       </header>
 
-      {/* 2×2 grid of Figma card images */}
+      {/* Grid of menu cards */}
       <nav className="nav-page__grid" aria-label="Main menu">
-        {menuItems.map(({ title, path, image }) => (
+        {menuItems.map(({ title, path, image, Art, tint }) => (
           <Link
             key={path}
             to={path}
-            className="nav-card"
+            className={Art ? "nav-card jj-navcard" : "nav-card"}
+            style={tint ? { "--c1": tint[0], "--c2": tint[1] } : undefined}
             aria-label={title}
           >
-            <img src={image} alt="" className="nav-card__image" />
+            {Art ? (
+              <>
+                <div className="jj-navcard__art">
+                  <Art />
+                </div>
+                <span className="jj-navcard__label">{title}</span>
+              </>
+            ) : (
+              <img src={image} alt="" className="nav-card__image" />
+            )}
           </Link>
         ))}
       </nav>
