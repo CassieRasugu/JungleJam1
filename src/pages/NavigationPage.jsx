@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
 import { ParrotSaysArt, SnakeArt, TicTacToeArt } from "../components/NewGameCardArt";
+import { Merge2048Art, SudokuArt, WordSearchArt } from "../components/MoreGameCardArt";
 import { useStars } from "../utils/jj";
 import matchingGameCard from "../assets/images/nav-cards/matching-game.png";
 import emojiGameCard from "../assets/images/nav-cards/emoji-game.png";
@@ -21,6 +22,9 @@ const menuItems = [
   { title: "Jungle Snake", path: "/jungle-snake", Art: SnakeArt, tint: ["#e3f1e6", "#cfe6d6"] },
   { title: "Tic-Tac-Toe", path: "/tic-tac-toe", Art: TicTacToeArt, tint: ["#fdf3d6", "#f3e6b8"] },
   { title: "Parrot Says", path: "/parrot-says", Art: ParrotSaysArt, tint: ["#e1f0fa", "#cde5f4"] },
+  { title: "Sudoku", path: "/sudoku", Art: SudokuArt, tint: ["#ece6f7", "#dcd2ee"] },
+  { title: "Jungle 2048", path: "/jungle-2048", Art: Merge2048Art, tint: ["#fdeed3", "#f8dfb4"] },
+  { title: "Word Search", path: "/word-search", Art: WordSearchArt, tint: ["#dff3f0", "#c8e8e3"] },
   { title: "Toy Shop", path: "/toy-shop", image: toyShopCard },
   { title: "Parent Zone", path: "/parent-zone", image: parentZoneCard },
 ];

@@ -1,0 +1,113 @@
+/* Jungle Word Search. Uses the shared colours from GameShell.css. */
+
+.jjw-grid {
+  --board: min(94vw, 480px);
+  width: var(--board);
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  padding: 8px;
+  border-radius: 22px;
+  background: #fff;
+  border: 6px solid var(--jj-wood);
+  box-shadow: 0 8px 0 var(--jj-wood-dark);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.jjw-grid:focus-visible {
+  outline: 4px solid #ff9f1c;
+  outline-offset: 4px;
+}
+
+.jjw-cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: calc(var(--board) / var(--n) * 0.5);
+  color: var(--jj-ink);
+  line-height: 1;
+}
+
+.jjw-cell.is-found { background: var(--found); }
+.jjw-cell.is-preview { background: #bfe3ff; box-shadow: inset 0 0 0 3px #2f8fd0; }
+.jjw-cell.is-anchor { background: #bfe3ff; box-shadow: inset 0 0 0 4px #1b6fa8; }
+.jjw-cell.is-cursor { box-shadow: inset 0 0 0 4px #ff9f1c; }
+.jjw-cell.is-hint { background: var(--jj-gold); animation: jjw-glow 0.6s ease-in-out infinite alternate; }
+
+@keyframes jjw-glow {
+  from { transform: scale(1); }
+  to { transform: scale(1.18); }
+}
+
+.jjw-words {
+  width: min(94vw, 480px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.jjw-words li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--jj-mint);
+  border: 3px solid #b5d6bf;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* Found words: tick AND line through, so it is not only a colour change */
+.jjw-words li.is-found {
+  background: #fff;
+  color: #6f8f7a;
+  text-decoration: line-through;
+}
+
+.jjw-chips {
+  width: min(100%, 460px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.jjw-chip {
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 3px solid var(--jj-mint);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--jj-ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.jjw-chip.is-on {
+  background: var(--jj-green-dark);
+  border-color: var(--jj-green-dark);
+  color: #fff;
+}
+
+.jjw-picked {
+  border-color: var(--jj-green-dark);
+  background: #eaf6ee;
+  box-shadow: 0 6px 0 var(--jj-green);
+}
+
+.jjw-chip:focus-visible,
+.jjw-picked:focus-visible {
+  outline: 4px solid #ff9f1c;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jjw-cell.is-hint { animation: none; }
+}

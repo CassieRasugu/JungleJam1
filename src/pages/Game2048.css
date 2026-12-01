@@ -1,0 +1,61 @@
+/* Jungle 2048. Uses the shared colours from GameShell.css. */
+
+.jj48-wrap {
+  position: relative;
+  width: min(92vw, 400px);
+  touch-action: none;
+}
+
+.jj48-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 24px;
+  background: var(--jj-wood);
+  box-shadow: 0 8px 0 var(--jj-wood-dark);
+}
+
+.jj48-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(255, 248, 232, 0.5);
+  color: var(--jj-ink);
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.jj48-face { font-size: clamp(1.3rem, 6.5vw, 1.9rem); }
+.jj48-num { font-size: clamp(1.1rem, 5.5vw, 1.6rem); }
+.jj48-num.small { font-size: clamp(0.9rem, 4.2vw, 1.2rem); }
+
+.jj48-t2 { background: #eaf6ea; }
+.jj48-t4 { background: #cdeacd; }
+.jj48-t8 { background: #a9d9ae; }
+.jj48-t16 { background: #fff0a8; }
+.jj48-t32 { background: #ffd96b; }
+.jj48-t64 { background: #ffb866; }
+.jj48-t128 { background: #ff9d80; }
+.jj48-t256 { background: #f58b7e; }
+.jj48-t512 { background: #d9a0e8; }
+.jj48-t1024 { background: #8fc3f2; }
+.jj48-t2048 { background: var(--jj-gold); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--jj-gold); }
+
+.jj48-cell.is-new { animation: jj48-pop 0.18s ease-out; }
+
+@keyframes jj48-pop {
+  from { transform: scale(0.4); opacity: 0.3; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.jj48-wrap .jjg-overlay { border-radius: 24px; }
+
+.jjg-btn:disabled { opacity: 0.5; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jj48-cell.is-new { animation: none; }
+}
