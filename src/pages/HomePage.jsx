@@ -146,7 +146,7 @@ function HomePage() {
   );
 }
 
-/** Small oval butterfly matching the Figma scale */
+/** Small oval butterfly matching the Figma design scale */
 function ButterflyIcon() {
   return (
     <svg viewBox="0 0 24 20" width="18" height="14" aria-hidden="true">
