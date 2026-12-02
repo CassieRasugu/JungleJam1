@@ -1,25 +1,43 @@
-/* One hanging vine – idle sway + stronger cursor/touch swing */
+/* Flexible hanging vine — organic sway + cursor bend */
 
 .vine {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 52px;
+  width: 64px;
   transform-origin: top center;
-  animation: vineSway 3.4s ease-in-out infinite;
-  animation-delay: var(--sway-delay, 0s);
+  transform: translateY(var(--lift, 0px)) rotate(var(--bend, 0deg));
+  transition:
+    transform 0.35s cubic-bezier(0.22, 0.8, 0.3, 1);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  /* Slightly wider hit area for easy hover/touch */
-  padding: 0 4px;
+  padding: 0 2px;
+  z-index: 2;
+}
+
+.vine__sway {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: vineSwayOrganic var(--sway-duration, 3.2s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+  will-change: transform;
 }
 
 .vine__svg {
   display: block;
   overflow: visible;
   pointer-events: none;
+}
+
+.vine__leaf {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leafBob 2.8s ease-in-out infinite;
+  animation-delay: var(--leaf-delay, 0s);
 }
 
 .vine__label {
@@ -53,14 +71,12 @@
   color: #f5b5c8;
 }
 
-/* After "Enter the Jungle" — livelier idle sway */
-.vine--alive {
-  animation-duration: 2.6s;
+.vine--alive .vine__sway {
+  animation-duration: calc(var(--sway-duration, 3.2s) * 0.82);
 }
 
-/* Stronger, playful swing when hovered / touched */
 .vine--active {
-  animation: vineSwing 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
+  z-index: 5;
 }
 
 .vine--active .vine__label {
@@ -71,49 +87,69 @@
   filter: drop-shadow(0 2px 3px rgba(45, 106, 79, 0.18));
 }
 
-/* Gentle idle sway (amount can grow when jungle is alive) */
-@keyframes vineSway {
-  0%,
-  100% {
-    transform: rotate(calc(var(--sway-amount, 2.5deg) * -1));
+.vine--active .vine__sway {
+  animation: vineSwing 0.75s cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+
+/* Continuous organic sway — not a simple left/right flip */
+@keyframes vineSwayOrganic {
+  0% {
+    transform: rotate(calc(var(--sway-amount, 3deg) * -1 * var(--sway-dir, 1)))
+      translateX(calc(var(--sway-dir, 1) * -3px));
   }
-  50% {
-    transform: rotate(var(--sway-amount, 2.5deg));
+  20% {
+    transform: rotate(calc(var(--sway-amount, 3deg) * 0.35 * var(--sway-dir, 1)))
+      translateX(calc(var(--sway-dir, 1) * 2px));
+  }
+  45% {
+    transform: rotate(calc(var(--sway-amount, 3deg) * 1.05 * var(--sway-dir, 1)))
+      translateX(calc(var(--sway-dir, 1) * 4px));
+  }
+  70% {
+    transform: rotate(calc(var(--sway-amount, 3deg) * -0.25 * var(--sway-dir, 1)))
+      translateX(calc(var(--sway-dir, 1) * -1px));
+  }
+  100% {
+    transform: rotate(calc(var(--sway-amount, 3deg) * -1 * var(--sway-dir, 1)))
+      translateX(calc(var(--sway-dir, 1) * -3px));
   }
 }
 
-/*
-  Bigger physical swing on cursor/touch —
-  noticeable movement that settles back naturally
-*/
 @keyframes vineSwing {
   0% {
     transform: rotate(0deg);
   }
   18% {
-    transform: rotate(18deg);
+    transform: rotate(calc(20deg * var(--sway-dir, 1)));
   }
   38% {
-    transform: rotate(-14deg);
+    transform: rotate(calc(-16deg * var(--sway-dir, 1)));
   }
   58% {
-    transform: rotate(10deg);
+    transform: rotate(calc(11deg * var(--sway-dir, 1)));
   }
   76% {
-    transform: rotate(-6deg);
-  }
-  90% {
-    transform: rotate(3deg);
+    transform: rotate(calc(-7deg * var(--sway-dir, 1)));
   }
   100% {
-    transform: rotate(calc(var(--sway-amount, 2.5deg) * -1));
+    transform: rotate(calc(var(--sway-amount, 3deg) * -0.5 * var(--sway-dir, 1)));
+  }
+}
+
+@keyframes leafBob {
+  0%,
+  100% {
+    transform: rotate(calc(var(--leaf-wiggle, 0deg) * -0.4));
+  }
+  50% {
+    transform: rotate(calc(var(--leaf-wiggle, 0deg) + 5deg));
   }
 }
 
 @media (max-width: 700px) {
   .vine {
-    width: 40px;
-    padding: 0 2px;
+    width: 44px;
+    padding: 0 1px;
   }
 
   .vine__label {
@@ -124,10 +160,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .vine {
-    animation: none;
+    transition: none;
   }
 
-  .vine--active {
+  .vine__sway,
+  .vine__leaf,
+  .vine--active .vine__sway {
     animation: none;
   }
 }

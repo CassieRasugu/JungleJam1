@@ -1,7 +1,9 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
 import { ParrotSaysArt, SnakeArt, TicTacToeArt } from "../components/NewGameCardArt";
 import { Merge2048Art, SudokuArt, WordSearchArt } from "../components/MoreGameCardArt";
+import { getAvatar } from "../data/avatars";
+import { signOutChild, useChildProfile } from "../utils/childProfile";
 import { useStars } from "../utils/jj";
 import matchingGameCard from "../assets/images/nav-cards/matching-game.png";
 import emojiGameCard from "../assets/images/nav-cards/emoji-game.png";
@@ -30,7 +32,15 @@ const menuItems = [
 ];
 
 function NavigationPage() {
+  const navigate = useNavigate();
   const stars = useStars();
+  const profile = useChildProfile();
+  const avatar = profile ? getAvatar(profile.avatarId) : null;
+
+  const handleSignOut = () => {
+    signOutChild();
+    navigate('/');
+  };
 
   return (
     <div className="nav-page page-enter">
@@ -51,9 +61,46 @@ function NavigationPage() {
         ⭐ {stars}
       </div>
 
+      {profile && (
+        <button
+          type="button"
+          className="nav-page__signout"
+          onClick={handleSignOut}
+        >
+          Sign out
+        </button>
+      )}
+
+      {/* Child settings — top right */}
+      <Link
+        to="/settings"
+        className="nav-page__settings"
+        aria-label={
+          profile
+            ? `Settings for ${profile.username}`
+            : "Open settings"
+        }
+      >
+        {avatar ? (
+          <img src={avatar.image} alt="" className="nav-page__settings-avatar" />
+        ) : (
+          <span className="nav-page__settings-gear" aria-hidden="true">
+            ⚙
+          </span>
+        )}
+        <span className="nav-page__settings-label">
+          {profile?.username || "Settings"}
+        </span>
+      </Link>
+
       {/* Header */}
       <header className="nav-page__header">
         <Logo shape="rounded" />
+        {profile?.username && (
+          <p className="nav-page__welcome">
+            Welcome, <strong>{profile.username}</strong>!
+          </p>
+        )}
         <p className="nav-page__subtitle">Are you ready to Explore?</p>
         <h1 className="nav-page__title">MENU</h1>
         <div className="nav-page__wave" aria-hidden="true" />

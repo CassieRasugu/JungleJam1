@@ -39,6 +39,10 @@
   gap: 10px;
 }
 
+.jjg-page--wide .jjg-header {
+  width: min(100%, 860px);
+}
+
 .jjg-round {
   width: 56px;
   height: 56px;

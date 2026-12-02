@@ -1,0 +1,34 @@
+.pi {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 1.25rem;
+  background: #fff;
+  border: 3px solid #d6ebdc;
+  overflow: hidden;
+}
+
+.pi--small {
+  width: 64px;
+  min-width: 64px;
+  aspect-ratio: 1;
+  border-radius: 0.9rem;
+  border-width: 2px;
+}
+
+.pi__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pi__emoji {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.pi--small .pi__emoji {
+  font-size: 1.6rem;
+}

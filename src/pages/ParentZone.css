@@ -1,0 +1,315 @@
+/* Parent Zone — calmer grown-up layout using Jungle Jam greens */
+
+.pz-page {
+  min-height: 100vh;
+  background: #f7faf7;
+  color: #1e5631;
+  font-family: inherit;
+}
+
+.pz-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #1e5631;
+  color: #fff;
+}
+
+.pz-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+}
+
+.pz-brand small {
+  display: block;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.pz-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.85rem;
+}
+
+.pz-header__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pz-link {
+  color: #fff;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.pz-body {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+}
+
+.pz-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.pz-tab {
+  position: relative;
+  padding: 0.55rem 0.95rem;
+  border: 2px solid #cfe3d5;
+  border-radius: 999px;
+  background: #fff;
+  color: #1e5631;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pz-tab[aria-selected='true'] {
+  background: #1e5631;
+  border-color: #1e5631;
+  color: #fff;
+}
+
+.pz-count {
+  margin-left: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: #f6c744;
+  color: #1e5631;
+  font-size: 0.75rem;
+}
+
+.pz-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pz-card {
+  background: #fff;
+  border: 2px solid #d6ebdc;
+  border-radius: 1.25rem;
+  padding: 1.15rem 1.2rem;
+  box-shadow: 0 6px 18px rgba(30, 86, 49, 0.06);
+}
+
+.pz-card h1,
+.pz-card h2 {
+  margin: 0 0 0.45rem;
+}
+
+.pz-card p {
+  margin: 0 0 0.75rem;
+  color: #2e7d52;
+}
+
+.pz-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pz-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.pz-form label.pz-check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-weight: 600;
+}
+
+.pz-form label.pz-check input {
+  width: auto;
+  margin-top: 0.2rem;
+}
+
+.pz-switch {
+  margin-top: 1rem;
+  text-align: center;
+  color: #2e7d52;
+  font-weight: 600;
+}
+
+.pz-linkish {
+  border: 0;
+  background: transparent;
+  color: #1e5631;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pz-form input,
+.pz-form select,
+.pz-form textarea {
+  padding: 0.7rem 0.85rem;
+  border: 2px solid #cfe3d5;
+  border-radius: 0.75rem;
+  font: inherit;
+  color: #1e5631;
+  background: #fff;
+}
+
+.pz-avatars {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pz-avatars legend {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.pz-avatar {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 2px solid #cfe3d5;
+  border-radius: 0.75rem;
+  background: #f7faf7;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.pz-avatar[aria-pressed='true'] {
+  border-color: #1e5631;
+  background: #d6ebdc;
+}
+
+.pz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: #1e5631;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pz-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pz-btn--ghost {
+  background: transparent;
+  color: inherit;
+  border: 2px solid currentColor;
+}
+
+.pz-header .pz-btn--ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.pz-btn--small {
+  min-height: 36px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.pz-btn--active {
+  background: #2e7d52;
+}
+
+.pz-btn--danger {
+  background: #9b2c2c;
+}
+
+.pz-error {
+  color: #9b2c2c;
+  font-weight: 700;
+}
+
+.pz-note {
+  color: #1e5631;
+  font-weight: 700;
+}
+
+.pz-muted {
+  color: #4a7a58;
+  font-size: 0.92rem;
+}
+
+.pz-code {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.pz-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pz-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem;
+  background: #fff;
+  border: 2px solid #d6ebdc;
+  border-radius: 1rem;
+}
+
+.pz-row__info {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pz-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pz-plain-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}

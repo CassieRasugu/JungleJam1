@@ -1,0 +1,88 @@
+.ue {
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid #d6ebdc;
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 20px rgba(30, 86, 49, 0.1);
+}
+
+.ue--compact {
+  padding: 0.85rem;
+}
+
+.ue-empty {
+  color: #2e7d52;
+  font-weight: 600;
+}
+
+.ue-current {
+  margin: 0;
+  color: #1e5631;
+  font-weight: 600;
+}
+
+.ue-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ue-chip {
+  padding: 0.4rem 0.75rem;
+  border: 2px solid #b5d6bf;
+  border-radius: 999px;
+  background: #eef7f0;
+  color: #1e5631;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.ue-chip:hover {
+  background: #d6ebdc;
+}
+
+.ue-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 700;
+  color: #1e5631;
+}
+
+.ue-label input {
+  padding: 0.7rem 0.85rem;
+  border: 2px solid #cfe3d5;
+  border-radius: 0.85rem;
+  font: inherit;
+  color: #1e5631;
+}
+
+.ue-save {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0.55rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #1e5631;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ue-save:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ue-message {
+  margin: 0;
+  font-weight: 700;
+  color: #2e7d52;
+}

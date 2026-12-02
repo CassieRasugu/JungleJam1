@@ -14,22 +14,67 @@ export const MAX_TRIES = 3;
 export const LOCK_SECONDS = 30;
 export const AVATARS = ['🐵', '🦁', '🐼', '🦊', '🐯', '🦜', '🐘', '🦒'];
 
-const blank = () => ({ family: null, wishes: [], orders: [], bookings: [], activeChildId: null });
+const blank = () => ({
+  families: [],
+  activeFamilyId: null,
+  wishes: [],
+  orders: [],
+  bookings: [],
+  activeChildId: null,
+});
 
 let cache = null;
 const listeners = new Set();
 
+function migrate(raw) {
+  if (!raw || typeof raw !== 'object') return blank();
+
+  // Already multi-family
+  if (Array.isArray(raw.families)) {
+    return {
+      ...blank(),
+      ...raw,
+      families: raw.families,
+    };
+  }
+
+  // Legacy single-family shape → families[]
+  if (raw.family) {
+    const id = raw.family.id || 'fam_legacy';
+    const family = { id, ...raw.family };
+    return {
+      ...blank(),
+      wishes: raw.wishes || [],
+      orders: raw.orders || [],
+      bookings: raw.bookings || [],
+      activeChildId: raw.activeChildId || family.children?.[0]?.id || null,
+      families: [family],
+      activeFamilyId: id,
+    };
+  }
+
+  return { ...blank(), ...raw, families: [] };
+}
+
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...blank(), ...JSON.parse(raw) } : blank();
+    return migrate(raw ? JSON.parse(raw) : null);
   } catch {
     return blank();
   }
 }
 
+function decorate(state) {
+  // Keep one stable object per commit so useSyncExternalStore does not loop.
+  return {
+    ...state,
+    family: getActiveFamily(state),
+  };
+}
+
 function getState() {
-  if (!cache) cache = load();
+  if (!cache) cache = decorate(load());
   return cache;
 }
 
@@ -38,9 +83,11 @@ function emit() {
 }
 
 function commit(next) {
-  cache = next;
+  // Persist without the derived `family` field.
+  const { family: _ignored, ...persistable } = next;
+  cache = decorate(persistable);
   try {
-    localStorage.setItem(KEY, JSON.stringify(next));
+    localStorage.setItem(KEY, JSON.stringify(persistable));
   } catch {
     // Storage can be blocked; the page still works until it is closed.
   }
@@ -60,11 +107,28 @@ function subscribe(listener) {
   };
 }
 
-export function useFamily() {
-  return useSyncExternalStore(subscribe, getState, getState);
+export function getActiveFamily(state = getState()) {
+  if (!state.families?.length) return null;
+  return (
+    state.families.find((family) => family.id === state.activeFamilyId) ||
+    state.families[0] ||
+    null
+  );
 }
 
-// Mostly for tests: forget what is in memory and read storage again.
+export function findFamilyForChild(childId, state = getState()) {
+  if (!childId) return null;
+  return (
+    state.families.find((family) =>
+      family.children?.some((child) => child.id === childId),
+    ) || null
+  );
+}
+
+export function useFamily() {
+  return useSyncExternalStore(subscribe, getState, () => decorate(blank()));
+}
+
 export function reloadFromStorage() {
   cache = null;
   emit();
@@ -121,16 +185,23 @@ export function lockSecondsLeft() {
 }
 
 export function parentLogin(email, pin) {
-  const { family } = getState();
+  const state = getState();
+  const normalized = email.trim().toLowerCase();
+  const family = state.families.find((item) => item.email === normalized);
   if (!family) return { ok: false, reason: 'none' };
 
   const left = lockSecondsLeft();
   if (left > 0) return { ok: false, reason: 'locked', seconds: left };
 
-  if (family.email === email.trim().toLowerCase() && family.pin === pin) {
+  if (family.pin === pin) {
     writeFails({ count: 0, lockUntil: 0 });
+    commit({
+      ...state,
+      activeFamilyId: family.id,
+      activeChildId: state.activeChildId || family.children?.[0]?.id || null,
+    });
     writeSession(true);
-    return { ok: true };
+    return { ok: true, family };
   }
 
   const count = readFails().count + 1;
@@ -156,28 +227,170 @@ function makeCode() {
   return `${word}-${digits}`;
 }
 
-export function createFamily({ email, pin, nickname, avatar }) {
+/**
+ * Create a parent/guardian family.
+ * Supports multiple families on one device.
+ * Optional childId keeps an explorer's wish box when a grown-up signs up.
+ */
+export function createFamily({ email, pin, nickname, avatar, childId = null, familyId = null }) {
   const state = getState();
-  if (state.family) return null;
-  const child = { id: uid(), nickname: nickname.trim(), avatar };
-  const family = { email: email.trim().toLowerCase(), pin, code: makeCode(), children: [child] };
-  // Wishes made before set-up now belong to the first child.
-  const wishes = state.wishes.map((wish) => (wish.childId === GUEST ? { ...wish, childId: child.id } : wish));
-  commit({ ...state, family, wishes, activeChildId: child.id });
+  const normalized = email.trim().toLowerCase();
+
+  if (state.families.some((family) => family.email === normalized)) {
+    return { ok: false, reason: 'exists' };
+  }
+
+  const id = familyId || `fam_${uid()}`;
+  const firstChildId = childId || `child_${uid()}`;
+  const child = {
+    id: firstChildId,
+    nickname: nickname.trim(),
+    avatar,
+  };
+  const family = {
+    id,
+    email: normalized,
+    pin,
+    code: makeCode(),
+    children: [child],
+  };
+
+  // Keep wishes already made by this explorer under the same child id.
+  commit({
+    ...state,
+    families: [...state.families, family],
+    activeFamilyId: id,
+    activeChildId: firstChildId,
+  });
   writeSession(true);
-  return family;
+  return { ok: true, family, child };
 }
 
-export function addChild({ nickname, avatar }) {
+export function addChild({ nickname, avatar, childId = null }) {
   const state = getState();
-  if (!state.family) return null;
-  const child = { id: uid(), nickname: nickname.trim(), avatar };
-  commit({ ...state, family: { ...state.family, children: [...state.family.children, child] } });
+  const family = getActiveFamily(state);
+  if (!family) return null;
+  const child = {
+    id: childId || `child_${uid()}`,
+    nickname: nickname.trim(),
+    avatar,
+  };
+  const families = state.families.map((item) =>
+    item.id === family.id
+      ? { ...item, children: [...item.children, child] }
+      : item,
+  );
+  commit({ ...state, families });
   return child;
 }
 
 export function setActiveChild(childId) {
-  commit({ ...getState(), activeChildId: childId });
+  const state = getState();
+  const family = findFamilyForChild(childId, state);
+  commit({
+    ...state,
+    activeChildId: childId,
+    activeFamilyId: family?.id || state.activeFamilyId,
+  });
+}
+
+export function setActiveFamily(familyId) {
+  const state = getState();
+  const family = state.families.find((item) => item.id === familyId);
+  if (!family) return;
+  commit({
+    ...state,
+    activeFamilyId: familyId,
+    activeChildId: family.children?.[0]?.id || null,
+  });
+}
+
+/**
+ * Demo parents: Cassie (Johnny + Linda) and a second demo family (Maya + Leo).
+ */
+export function ensureDemoFamilies() {
+  const state = getState();
+  let families = [...(state.families || [])];
+  let changed = false;
+
+  const cassieId = 'fam_cassie';
+  const demoId = 'fam_demo';
+  const johnnyId = 'child_johnny';
+  const lindaId = 'child_linda';
+  const mayaId = 'child_maya';
+  const leoId = 'child_leo';
+
+  let cassie = families.find((family) => family.id === cassieId || family.email === 'cassierasugu@gmail.com');
+  if (!cassie) {
+    cassie = {
+      id: cassieId,
+      email: 'cassierasugu@gmail.com',
+      pin: '1234',
+      code: 'TIGER-2026',
+      children: [
+        { id: johnnyId, nickname: 'Johnny', avatar: '🦁' },
+        { id: lindaId, nickname: 'Linda', avatar: '🦒' },
+      ],
+    };
+    families.push(cassie);
+    changed = true;
+  } else {
+    const kids = [...(cassie.children || [])];
+    if (!kids.some((child) => child.id === johnnyId || child.nickname === 'Johnny')) {
+      kids.push({ id: johnnyId, nickname: 'Johnny', avatar: '🦁' });
+      changed = true;
+    }
+    if (!kids.some((child) => child.id === lindaId || child.nickname === 'Linda')) {
+      kids.push({ id: lindaId, nickname: 'Linda', avatar: '🦒' });
+      changed = true;
+    }
+    const nextCassie = {
+      ...cassie,
+      id: cassie.id || cassieId,
+      email: 'cassierasugu@gmail.com',
+      pin: cassie.pin || '1234',
+      children: kids.map((child) => {
+        if (child.nickname === 'Johnny') return { ...child, id: johnnyId, avatar: child.avatar || '🦁' };
+        if (child.nickname === 'Linda') return { ...child, id: lindaId, avatar: child.avatar || '🦒' };
+        return child;
+      }),
+    };
+    families = families.map((family) =>
+      family.id === cassie.id || family.email === 'cassierasugu@gmail.com' ? nextCassie : family,
+    );
+  }
+
+  let demo = families.find((family) => family.id === demoId || family.email === 'jungle.demo@example.com');
+  if (!demo) {
+    demo = {
+      id: demoId,
+      email: 'jungle.demo@example.com',
+      pin: '2468',
+      code: 'MONKEY-2468',
+      children: [
+        { id: mayaId, nickname: 'Maya', avatar: '🐵' },
+        { id: leoId, nickname: 'Leo', avatar: '🐯' },
+      ],
+    };
+    families.push(demo);
+    changed = true;
+  }
+
+  const activeFamilyId = state.activeFamilyId || cassieId;
+  const activeFamily = families.find((family) => family.id === activeFamilyId) || families[0];
+  const activeChildId =
+    state.activeChildId &&
+    families.some((family) => family.children.some((child) => child.id === state.activeChildId))
+      ? state.activeChildId
+      : activeFamily?.children?.[0]?.id || johnnyId;
+
+  // Always write so demo kids/IDs stay normalized across refreshes.
+  commit({
+    ...state,
+    families,
+    activeFamilyId: activeFamily?.id || cassieId,
+    activeChildId,
+  });
 }
 
 /* ---------- The child's Wish Box ---------- */
@@ -222,7 +435,6 @@ export function removeFromBox(wishId) {
   commit({ ...state, wishes: state.wishes.filter((wish) => wish.id !== wishId) });
 }
 
-// Only one wish in the box can be the child's number one.
 export function togglePriority(wishId) {
   const state = getState();
   const target = state.wishes.find((wish) => wish.id === wishId);
@@ -238,21 +450,22 @@ export function togglePriority(wishId) {
 
 export function sendBox() {
   const state = getState();
-  if (!state.family) return { ok: false, reason: 'no-family' };
   const childId = currentChildId(state);
+  const family = findFamilyForChild(childId, state);
+  if (!family) return { ok: false, reason: 'no-family' };
   const inBox = state.wishes.filter((wish) => wish.childId === childId && wish.status === 'box');
   if (inBox.length === 0) return { ok: false, reason: 'empty' };
   const now = Date.now();
   commit({
     ...state,
+    activeFamilyId: family.id,
     wishes: state.wishes.map((wish) =>
       wish.childId === childId && wish.status === 'box' ? { ...wish, status: 'sent', sentAt: now } : wish,
     ),
   });
-  return { ok: true, count: inBox.length };
+  return { ok: true, count: inBox.length, family };
 }
 
-// The child has looked at the news about their wishes.
 export function markSeen(childId) {
   const state = getState();
   if (!state.wishes.some((wish) => wish.childId === childId && wish.seen === false)) return;

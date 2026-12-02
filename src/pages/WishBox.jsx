@@ -9,7 +9,6 @@ import {
   markSeen,
   removeFromBox,
   sendBox,
-  setActiveChild,
   setBoxQty,
   togglePriority,
   useFamily,
@@ -34,7 +33,6 @@ export default function WishBox() {
 
   const tab = params.get('tab') === 'sent' ? 'sent' : 'box';
   const childId = currentChildId(state);
-  const children = state.family?.children ?? [];
   const mine = state.wishes.filter((wish) => wish.childId === childId);
   const box = mine.filter((wish) => wish.status === 'box');
   const sent = mine.filter((wish) => wish.status !== 'box');
@@ -72,23 +70,6 @@ export default function WishBox() {
 
   return (
     <GameShell title="My Wish Box" wide>
-      {children.length > 1 && (
-        <div className="jf-who" role="group" aria-label="Who is wishing?">
-          <span>Who’s wishing?</span>
-          {children.map((child) => (
-            <button
-              key={child.id}
-              type="button"
-              className="jf-chip"
-              aria-pressed={child.id === childId}
-              onClick={() => setActiveChild(child.id)}
-            >
-              <span aria-hidden="true">{child.avatar}</span> {child.nickname}
-            </button>
-          ))}
-        </div>
-      )}
-
       <div className="jf-tabs" role="tablist" aria-label="Wish Box views">
         <button type="button" role="tab" aria-selected={tab === 'box'} className="jf-tab" onClick={() => showTab('box')}>
           🎁 In my box
@@ -114,12 +95,14 @@ export default function WishBox() {
 
       {tab === 'box' && sentCount === 0 && needsSetup && (
         <div className="jjg-card" role="status">
-          <h2>Hand this to your grown-up 🧑‍🤝‍🧑</h2>
+          <h2>Call your grown-up! 📞</h2>
           <p>
-            A grown-up needs to set up Jungle Jam first. It only takes a minute, and your wishes are
-            saved and waiting.
+            You do not have a guardian linked yet. Ask a grown-up to become your guardian in Parent
+            Zone — your Wish Box stays saved for you.
           </p>
-          <Link to="/parent-zone" className="jjg-btn">Grown-up set-up</Link>
+          <Link to="/parent-zone?setup=1" className="jjg-btn">
+            Grown-up: become my guardian
+          </Link>
         </div>
       )}
 

@@ -1,0 +1,48 @@
+.jj-flies {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.jj-flies--static .jj-fly {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.jj-fly {
+  position: absolute;
+  width: calc(22px * var(--size, 1));
+  height: calc(17px * var(--size, 1));
+  will-change: transform, left, top;
+  filter: drop-shadow(0 1px 2px rgba(45, 106, 79, 0.18));
+}
+
+.jj-fly--live {
+  /* positioned via transform in rAF */
+}
+
+.jj-fly__wing {
+  transform-origin: 14px 11px;
+  animation: jjWingFlap calc(0.28s / var(--flap, 1)) ease-in-out infinite alternate;
+}
+
+.jj-fly__wing--r {
+  animation-delay: 0.04s;
+}
+
+@keyframes jjWingFlap {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jj-fly__wing {
+    animation: none;
+  }
+}
