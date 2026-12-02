@@ -1,6 +1,12 @@
 // Shared helpers for the Jungle Jam games: stars, best scores and sound.
 // Everything is saved in the browser (localStorage), so no backend is needed.
 import { useSyncExternalStore } from 'react';
+import {
+  awardAchievementPoints,
+  getActiveAchievements,
+  subscribeAchievements,
+} from './achievements';
+import { getChildProfile, subscribeChildStore } from './childProfile';
 
 // If your Menu page lives at a different address, change this one line.
 export const MENU_PATH = '/menu';
@@ -32,23 +38,37 @@ function emit() {
 function subscribe(listener) {
   listeners.add(listener);
   window.addEventListener('storage', listener);
+  const unsubAchievements = subscribeAchievements(listener);
+  const unsubChild = subscribeChildStore(listener);
   return () => {
     listeners.delete(listener);
     window.removeEventListener('storage', listener);
+    unsubAchievements();
+    unsubChild();
   };
 }
 
-/* ---------- Stars (the shared reward points) ---------- */
+/* ---------- Stars (achievement points — per signed-in child) ---------- */
 
 export function getStars() {
+  const profile = getChildProfile();
+  if (profile?.id) {
+    return getActiveAchievements().totalPoints;
+  }
   return readNumber(STARS_KEY);
 }
 
 export function addStars(amount) {
-  if (amount > 0) {
-    writeValue(STARS_KEY, getStars() + amount);
-    emit();
+  if (!(amount > 0)) return;
+
+  const profile = getChildProfile();
+  if (profile?.id) {
+    awardAchievementPoints(amount, profile.id);
+  } else {
+    // Guest play: keep the legacy counter until an explorer signs in.
+    writeValue(STARS_KEY, readNumber(STARS_KEY) + amount);
   }
+  emit();
 }
 
 export function useStars() {

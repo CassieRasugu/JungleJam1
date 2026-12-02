@@ -1,0 +1,131 @@
+.ach-celeb {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(30, 86, 49, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.ach-celeb__card {
+  position: relative;
+  width: min(100%, 380px);
+  overflow: hidden;
+  border-radius: 1.75rem;
+  border: 4px solid #d6ebdc;
+  background: linear-gradient(180deg, #fffef6 0%, #f3fbe8 100%);
+  box-shadow: 0 18px 40px rgba(30, 86, 49, 0.28);
+  padding: 1.5rem 1.25rem 1.35rem;
+  text-align: center;
+  color: var(--green-dark, #1e5631);
+  animation: achPop 0.35s ease-out;
+}
+
+.ach-celeb__confetti-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ach-celeb__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green-leaf, #5a9e6f);
+}
+
+.ach-celeb__icon {
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0.35rem auto 0.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 2.6rem;
+  background: #fff;
+  border: 4px solid #f5d76e;
+  box-shadow: 0 8px 0 rgba(245, 215, 110, 0.35);
+}
+
+.ach-celeb__icon--medal.ach-celeb__icon--silver {
+  border-color: #c0c7d1;
+  box-shadow: 0 8px 0 rgba(160, 170, 185, 0.35);
+  background: linear-gradient(160deg, #f7f9fc, #d9dee6);
+}
+
+.ach-celeb__icon--medal.ach-celeb__icon--bronze {
+  border-color: #c6864c;
+  box-shadow: 0 8px 0 rgba(180, 110, 55, 0.3);
+  background: linear-gradient(160deg, #ffe7cc, #e0a56a);
+}
+
+.ach-celeb__icon--medal.ach-celeb__icon--gold {
+  border-color: #e6b422;
+  box-shadow: 0 8px 0 rgba(230, 180, 34, 0.35);
+  background: linear-gradient(160deg, #fff3b0, #f0c84a);
+}
+
+.ach-celeb__title {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.45rem, 5vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.ach-celeb__message {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--green-forest, #2d6a4f);
+}
+
+.ach-celeb__name {
+  margin: 0 0 1.1rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--green-dark, #1e5631);
+}
+
+.ach-celeb__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  background: var(--green-dark, #1e5631);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: 0 6px 0 rgba(30, 86, 49, 0.25);
+}
+
+.ach-celeb__btn:hover {
+  transform: translateY(-1px);
+}
+
+.ach-celeb__btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(30, 86, 49, 0.25);
+}
+
+@keyframes achPop {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ach-celeb__card {
+    animation: none;
+  }
+}

@@ -2,7 +2,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import AvatarSelect from "./pages/AvatarSelect";
 import ChildSettings from "./pages/ChildSettings";
+import PlayerProfile from "./pages/PlayerProfile";
 import NavigationPage from "./pages/NavigationPage";
+import AchievementCelebration from "./components/AchievementCelebration";
 import MatchingGame from "./pages/MatchingGame";
 import EmojiGame from "./pages/EmojiGame";
 import JungleSnake from "./pages/JungleSnake";
@@ -20,6 +22,7 @@ import ParentZone from "./pages/ParentZone";
  * /          → Interactive Jungle Homepage
  * /avatar    → Child avatar selection + jungle username
  * /settings  → Child profile settings
+ * /profile   → Player achievements profile
  * /menu      → Navigation / Menu page
  * /matching-game, /emoji-game, /jungle-snake, /tic-tac-toe, /parrot-says,
  * /sudoku, /jungle-2048, /word-search → game pages
@@ -32,10 +35,12 @@ import ParentZone from "./pages/ParentZone";
 function App() {
   return (
     <BrowserRouter>
+      <AchievementCelebration />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/avatar" element={<AvatarSelect />} />
         <Route path="/settings" element={<ChildSettings />} />
+        <Route path="/profile" element={<PlayerProfile />} />
         <Route path="/menu" element={<NavigationPage />} />
         <Route path="/matching-game" element={<MatchingGame />} />
         <Route path="/emoji-game" element={<EmojiGame />} />

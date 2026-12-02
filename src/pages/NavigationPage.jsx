@@ -71,25 +71,25 @@ function NavigationPage() {
         </button>
       )}
 
-      {/* Child settings — top right */}
+      {/* Player profile — top right */}
       <Link
-        to="/settings"
+        to={profile ? "/profile" : "/avatar"}
         className="nav-page__settings"
         aria-label={
           profile
-            ? `Settings for ${profile.username}`
-            : "Open settings"
+            ? `Open profile for ${profile.username}`
+            : "Choose an avatar to start your profile"
         }
       >
         {avatar ? (
           <img src={avatar.image} alt="" className="nav-page__settings-avatar" />
         ) : (
           <span className="nav-page__settings-gear" aria-hidden="true">
-            ⚙
+            👤
           </span>
         )}
         <span className="nav-page__settings-label">
-          {profile?.username || "Settings"}
+          {profile?.username || "My Profile"}
         </span>
       </Link>
 

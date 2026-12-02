@@ -30,6 +30,11 @@ function subscribe(listener) {
   };
 }
 
+/** Lets other stores (e.g. stars) refresh when the active child changes. */
+export function subscribeChildStore(listener) {
+  return subscribe(listener);
+}
+
 function readJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);

@@ -18,6 +18,13 @@
   margin: 0 auto 1.25rem;
 }
 
+.settings-page__nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
 .settings-page__back {
   font-weight: 700;
   color: #2e7d52;

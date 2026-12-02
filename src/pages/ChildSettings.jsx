@@ -27,9 +27,14 @@ function ChildSettings() {
     <div className="settings-page page-enter">
       <header className="settings-page__top">
         <Logo shape="rounded" />
-        <Link to="/menu" className="settings-page__back">
-          ← Back to Menu
-        </Link>
+        <div className="settings-page__nav-links">
+          <Link to="/profile" className="settings-page__back">
+            ← My Profile
+          </Link>
+          <Link to="/menu" className="settings-page__back">
+            Menu
+          </Link>
+        </div>
       </header>
 
       <main className="settings-page__main">
